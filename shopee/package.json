@@ -1,0 +1,7 @@
+{
+  "name": "shopee-open-platform",
+  "private": true,
+  "description": "Shopee Open Platform v2 client and CLI",
+  "scripts": { "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=18" }
+}
