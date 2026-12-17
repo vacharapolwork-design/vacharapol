@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>แผงเสียง — อนงค์...หลงยุคบุกโรงเรียน</title>
+<style>
+body{margin:0;font-family:system-ui,'Noto Sans Thai',sans-serif;background:#1d1230;color:#fff}
+header{position:sticky;top:0;background:#2b1a46;padding:12px 20px;display:flex;gap:16px;align-items:center;box-shadow:0 2px 10px #0006;z-index:2}
+h1{font-size:20px;margin:0;flex:1}
+button{font:inherit;cursor:pointer}
+#stop{background:#e8467c;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700}
+main{padding:12px 20px 60px;max-width:1100px;margin:auto}
+h2{color:#ffd23f;font-size:17px;margin:22px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cue{background:#3a2560;border:2px solid #5b3a8e;border-radius:12px;color:#fff;text-align:left;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;min-height:70px}
+.cue:hover{border-color:#b67cff}.cue.playing{background:#7b3fb0;border-color:#ffd23f}
+.k{background:#ffd23f;color:#2b1a46;border-radius:6px;min-width:26px;text-align:center;font-weight:800;padding:2px 4px}
+.t small{display:block;opacity:.6;font-size:12px;margin-top:3px}
+.loop{font-size:11px;background:#3fc7d8;color:#123;border-radius:4px;padding:1px 5px;margin-left:4px}
+label{font-size:14px;display:flex;gap:6px;align-items:center}
+</style></head><body>
+<header><h1>👻 แผงเสียง — อนงค์...หลงยุคบุกโรงเรียน</h1>
+<label>ความดังรวม <input id="vol" type="range" min="0" max="1" step="0.05" value="1"></label>
+<button id="stop">■ หยุดทุกเสียง (Space)</button></header><main id="m"></main>
+<script>
+const CUES=[{"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "01_ambience_night_crickets.mp3", "cue": "บรรยากาศบ้านร้างยามค่ำ เปิดเบาๆ คลอตลอดฉาก 1 (จิ้งหรีด กบ)", "loop": true, "key": "1"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "02_ambience_howling_wind.mp3", "cue": "ลมหวีดหวิว เปิดคลอเบาๆ ตอนน้าก้อง 'แอร์ไม่ได้เปิดทำไมมันเย็นยะเยือก'", "loop": true, "key": "2"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "03_brrr_ghostly_whoosh.mp3", "cue": "น้าก้องทำท่าขนลุก 'บรื๋อออ!'", "loop": false, "key": "3"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "04_run_away_zip.mp3", "cue": "น้าก้องวิ่งหนีออกจากฉาก", "loop": false, "key": "4"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "05_thunder_crack.mp3", "cue": "ฟ้าร้อง 'เปรี้ยง!' (ไฟกะพริบพร้อมกัน)", "loop": false, "key": "5"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "06_door_creak.mp3", "cue": "เสียงไม้ลั่นเอี๊ยด ตอนพี่ทองก้อนกับแม่พิมคลานออกจากหลังโซฟา", "loop": false, "key": "6"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "07_ghost_crawl_strings.mp3", "cue": "ดนตรีเครื่องสายย่องๆ ตอนผีเคลื่อนไหวสโลว์โมชัน", "loop": false, "key": "7"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "08_comic_ghost_voice.mp3", "cue": "เสียงผีแบบตลก ใช้เสริม 'อูยยย... ใคร... บังอาจ...'", "loop": false, "key": "8"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "09_boing_knees_drop.mp3", "cue": "โจ้ตกใจเข่าทรุด 'ผะ... ผะ... ผี!'", "loop": false, "key": "9"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "10_gong_roll_entrance.mp3", "cue": "ฆ้องรัวก่อนอนงค์เดินออกมา (ต่อด้วยเพลงไทยเดิม)", "loop": false, "key": "0"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "11_magic_sparkle_anong.mp3", "cue": "ประกายวิ้งตอนอนงค์ปรากฏตัว หรือตอนหยิบมือถือขึ้นมา", "loop": false, "key": "q"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "12_cartoon_kiss_smitten.mp3", "cue": "โจ้ตาค้าง 'สวยอย่างกับนางเอกซีรีส์!'", "loop": false, "key": "w"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "13_shop_open_bell.mp3", "cue": "เปิดธุรกิจบ้านผีสิง ตอนตั้งป้าย", "loop": false, "key": "e"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "14_bonus_win_jingle.mp3", "cue": "'รับรองรวยเละ / รับรางวัลไปเลย!'", "loop": false, "key": "r"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "15_flashlight_click.mp3", "cue": "น้องปิ่นโตเปิดไฟฉาย", "loop": false, "key": "t"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "16_suspense_drum_roll.mp3", "cue": "กลองรัวตอนแม่พิมย่องมาข้างหลัง (รอเด็กๆ ตะโกน 'ผีมาแล้ว!')", "loop": false, "key": "y"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "17_jaa_ae_metal_boing.mp3", "cue": "น้องปิ่นโตหันขวับ 'จ๊ะเอ๋!'", "loop": false, "key": "u"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "18_woman_comic_scream.mp3", "cue": "แม่พิมกรี๊ด 'ว้ายยยย! ผีหลอก!!'", "loop": false, "key": "i"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "19_villain_laugh.mp3", "cue": "พี่ทองก้อนหัวเราะ 'ฮ่าๆๆๆ! เจอข้าหน่อยเป็นไง'", "loop": false, "key": "o"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "20_joke_rimshot.mp3", "cue": "ปิดมุก 'ข้ากินข้าวก้นบาตรกับกล้วยน้ำว้า' / 'ฟองแชมพูเข้าปาก'", "loop": false, "key": "p"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "21_cartoon_chase_crash.mp3", "cue": "วิ่งไล่วนแบบทอมแอนด์เจอร์รี่", "loop": false, "key": "a"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "22_collision_dizzy_birds.mp3", "cue": "พี่ทองก้อนกับแม่พิมวิ่งชนกันล้มกลิ้ง (นกบินวนหัว)", "loop": false, "key": "s"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "23_fail_trombone.mp3", "cue": "'โบ๊ะบ๊ะ' หลังล้ม", "loop": false, "key": "d"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "24_lollipop_sparkle.mp3", "cue": "อนงค์ยื่นอมยิ้มให้น้องปิ่นโต", "loop": false, "key": "f"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "25_kids_laughing.mp3", "cue": "เสียงเด็กหัวเราะ ใช้ตอนน้องปิ่นโตวิ่งออกไปตามเพื่อน", "loop": false, "key": "g"}, {"sc": "ฉากที่ 3: หมอผีจอมป่วน ปะทะ ผีสายฮา", "file": "26_sneaky_cello.mp3", "cue": "น้าก้องแอบย่องเข้ามา", "loop": false, "key": "h"}, {"sc": "ฉากที่ 3: หมอผีจอมป่วน ปะทะ ผีสายฮา", "file": "27_horror_hit_comic.mp3", "cue": "น้าก้องโผล่ 'ผีจงออกไป!'", "loop": false, "key": "j"}, {"sc": "ฉากที่ 3: หมอผีจอมป่วน ปะทะ ผีสายฮา", "file": "28_water_splash.mp3", "cue": "ท่าสาดน้ำมนต์ (จากขันน้ำ)", "loop": false, "key": "k"}, {"sc": "ฉากที่ 3: หมอผีจอมป่วน ปะทะ ผีสายฮา", "file": "29_sad_party_horn.mp3", "cue": "'ข้าหยิบผิดขัน นี่มันน้ำล้างจาน!'", "loop": false, "key": "l"}, {"sc": "ฉากที่ 3: หมอผีจอมป่วน ปะทะ ผีสายฮา", "file": "30_swatter_swoosh.mp3", "cue": "ชูไม้ตีแมลงวัน / ฟาดลม", "loop": false, "key": "z"}, {"sc": "ฉากที่ 3: หมอผีจอมป่วน ปะทะ ผีสายฮา", "file": "31_awkward_crickets.mp3", "cue": "ความเงียบแบบเขินๆ หลัง 'โอ้โห กลัวจังเลย'", "loop": false, "key": "x"}, {"sc": "ฉากที่ 3: หมอผีจอมป่วน ปะทะ ผีสายฮา", "file": "32_cash_register_deal.mp3", "cue": "'ดีล!' (ถอดพวงกระเทียม)", "loop": false, "key": "c"}, {"sc": "ฉากจบ: มิตรภาพต่างภพ", "file": "33_party_horn_finale.mp3", "cue": "เป่าแตรปาร์ตี้ตอนทุกคนยืนเรียงหน้ากระดาน", "loop": false, "key": "v"}, {"sc": "ฉากจบ: มิตรภาพต่างภพ", "file": "34_cheer_applause.mp3", "cue": "เสียงเชียร์ปรบมือหลังโค้งคำนับ", "loop": false, "key": "b"}];
+const m=document.getElementById('m'),audios={};let cur=null;
+CUES.forEach(c=>{
+  if(c.sc!==cur){cur=c.sc;const h=document.createElement('h2');h.textContent=c.sc;m.appendChild(h);const g=document.createElement('div');g.className='grid';m.appendChild(g)}
+  const b=document.createElement('button');b.className='cue';
+  b.innerHTML=`<span class="k">${c.key.toUpperCase()}</span><span class="t">${c.cue}${c.loop?'<span class="loop">วนซ้ำ</span>':''}<small>${c.file}</small></span>`;
+  const a=new Audio(c.file);a.loop=c.loop;audios[c.key]={a,b};
+  a.onended=()=>b.classList.remove('playing');
+  b.onclick=()=>toggle(c.key);m.lastChild.appendChild(b);
+});
+function toggle(k){const {a,b}=audios[k];a.volume=+vol.value;
+  if(!a.paused&&a.loop){a.pause();b.classList.remove('playing');return}
+  a.currentTime=0;a.play();b.classList.add('playing')}
+function stopAll(){for(const k in audios){audios[k].a.pause();audios[k].b.classList.remove('playing')}}
+document.getElementById('stop').onclick=stopAll;
+vol.oninput=()=>{for(const k in audios)audios[k].a.volume=+vol.value};
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();stopAll();return}const k=e.key.toLowerCase();if(audios[k])toggle(k)});
+</script></body></html>
