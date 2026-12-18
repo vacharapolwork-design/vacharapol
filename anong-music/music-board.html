@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>แผงดนตรี — อนงค์...หลงยุคบุกโรงเรียน</title>
+<style>
+body{margin:0;font-family:system-ui,'Noto Sans Thai',sans-serif;background:#10202a;color:#fff}
+header{position:sticky;top:0;background:#16323f;padding:12px 20px;display:flex;gap:14px;align-items:center;box-shadow:0 2px 10px #0006;z-index:2;flex-wrap:wrap}
+h1{font-size:20px;margin:0;flex:1}button{font:inherit;cursor:pointer}
+.hb{border:0;border-radius:10px;padding:10px 16px;font-weight:700;color:#fff}
+#stop{background:#e8467c}#duck{background:#3a7ca5}#duck.on{background:#ffd23f;color:#123}
+#now{font-size:14px;opacity:.85;min-width:220px}
+main{padding:12px 20px 60px;max-width:1100px;margin:auto}
+h2{color:#7fe3d0;font-size:17px;margin:22px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cue{position:relative;overflow:hidden;background:#1d3d4c;border:2px solid #2f6075;border-radius:12px;color:#fff;text-align:left;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;min-height:74px}
+.cue:hover{border-color:#7fe3d0}.cue.playing{background:#1f6f68;border-color:#ffd23f}
+.bar{position:absolute;left:0;bottom:0;height:4px;background:#ffd23f;width:0}
+.k{background:#7fe3d0;color:#10202a;border-radius:6px;min-width:26px;text-align:center;font-weight:800;padding:2px 4px}
+.t b{display:block;font-size:13px;color:#ffd23f;margin-bottom:2px}.t small{display:block;opacity:.6;font-size:12px;margin-top:3px}
+.loop{font-size:11px;background:#3fc7d8;color:#123;border-radius:4px;padding:1px 5px;margin-left:4px}
+label{font-size:14px;display:flex;gap:6px;align-items:center}
+</style></head><body>
+<header><h1>🎵 แผงดนตรี — อนงค์...หลงยุคบุกโรงเรียน</h1><span id="now">ยังไม่มีเพลงเล่น</span>
+<label>ความดัง <input id="vol" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+<button class="hb" id="duck">เบาลง (D)</button><button class="hb" id="stop">■ หรี่ทุกเพลง (Space)</button></header><main id="m"></main>
+<script>
+const CUES=[{"sc": "ก่อนเริ่มการแสดง", "file": "M00_preshow_thai_chiangmai.mp3", "title": "Traditional Music, Chiang Mai — Part 1", "cue": "ก่อนเริ่มการแสดง เปิดเบาๆ ระหว่างน้องๆ เดินเข้าห้อง (บันทึกการแสดงสด ควรลองฟังก่อนใช้)", "loop": true, "key": "1"}, {"sc": "ก่อนเริ่มการแสดง", "file": "M01_preshow_happy.mp3", "title": "Monkeys Spinning Monkeys", "cue": "ก่อนเริ่ม / ช่วงซ้อมตะโกน 'ผีมาแล้ว!' กับน้องๆ", "loop": true, "key": "2"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "M02_narrator_opening.mp3", "title": "The Path of the Goblin King", "cue": "คลอใต้เสียงผู้เล่าเรื่องตอนเปิดเรื่อง 'กาลครั้งหนึ่ง...' (เปิดเบาๆ)", "loop": true, "key": "3"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "M03_thai_xylophone_sting.mp3", "title": "Thai Xylophone, Comical Tune", "cue": "ระนาดสั้นๆ แบบตลก ตอนสไลด์เปลี่ยนเป็นฉาก 1 / โจ้กับน้าก้องเดินเข้ามา", "loop": false, "key": "4"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "M04_jo_enters_sneaky.mp3", "title": "Sneaky Adventure", "cue": "โจ้กับน้าก้องเดินสำรวจบ้าน (เครื่องสายดีดกับบาสซูน ตื่นเต้นปนตลก)", "loop": true, "key": "5"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "M05_ghosts_comic_spooky.mp3", "title": "Graveyard Shift", "cue": "พี่ทองก้อนกับแม่พิมคลานออกมาหลอก (เสียงเทอร์มินแบบผีตลก)", "loop": true, "key": "6"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "M06_ghost_dance_babyshark.mp3", "title": "Silly Fun", "cue": "ผีเต้น 'เบบี้ชาร์ค' (ใช้แทนเพลงจริงที่มีลิขสิทธิ์ ทำท่าเต้นเดิมได้เลย)", "loop": false, "key": "7"}, {"sc": "ฉากที่ 1: มรดกสุดป่วน", "file": "M07_anong_entrance_khim.mp3", "title": "Khim (Thai Stringed Instrument)", "cue": "อนงค์กางร่มหมุนตัวออกมา (ขิมไทย สง่างาม)", "loop": false, "key": "8"}, {"sc": "เปลี่ยนฉาก 1 → 2", "file": "M08_transition_1to2.mp3", "title": "Carefree", "cue": "คลอใต้ผู้เล่าเรื่อง ช่วงเปลี่ยนฉาก 1→2 และตอนยกป้ายบ้านผีสิง", "loop": true, "key": "9"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "M09_haunted_funfair.mp3", "title": "Merry Go", "cue": "เปิดกิจการบ้านผีสิงหรรษา / น้องปิ่นโตเดินเข้ามา", "loop": true, "key": "0"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "M10_maepim_sneaks.mp3", "title": "Hidden Agenda", "cue": "แม่พิมย่องมาข้างหลังน้องปิ่นโต (หรี่ลงตอนรอเด็กๆ ตะโกน)", "loop": true, "key": "q"}, {"sc": "ฉากที่ 2: ธุรกิจบ้านผีสิง", "file": "M11_tom_jerry_chase.mp3", "title": "Run Amok", "cue": "วิ่งไล่วนแบบทอมแอนด์เจอร์รี่ จนชนกันล้ม", "loop": false, "key": "w"}, {"sc": "เปลี่ยนฉาก 2 → 3", "file": "M12_transition_2to3.mp3", "title": "Investigations", "cue": "คลอใต้ผู้เล่าเรื่อง ช่วงเปลี่ยนฉาก 2→3", "loop": true, "key": "e"}, {"sc": "ฉากที่ 3: หมอผีจอมป่วน ปะทะ ผีสายฮา", "file": "M13_nahkong_sneaks.mp3", "title": "Sneaky Snitch", "cue": "น้าก้องย่องเข้ามาพร้อมไม้ตีแมลงวัน ขันน้ำ และพวงกระเทียม", "loop": true, "key": "r"}, {"sc": "ฉากที่ 3: หมอผีจอมป่วน ปะทะ ผีสายฮา", "file": "M14_showdown.mp3", "title": "Comic Hero", "cue": "คนกับผียืนประจันหน้ากัน (ทูบาแบบการ์ตูนดวล)", "loop": false, "key": "t"}, {"sc": "ฉากที่ 3: หมอผีจอมป่วน ปะทะ ผีสายฮา", "file": "M15_deal.mp3", "title": "Fluffing a Duck", "cue": "หลัง 'ดีล!' น้าก้องถอดพวงกระเทียม จับมือร่วมงาน", "loop": false, "key": "y"}, {"sc": "ฉากจบ: มิตรภาพต่างภพ", "file": "M16_finale_moral.mp3", "title": "Daily Beetle", "cue": "คลอใต้ผู้เล่าเรื่องและตอนอนงค์พูดข้อคิด (เปิดเบาๆ)", "loop": true, "key": "u"}, {"sc": "ฉากจบ: มิตรภาพต่างภพ", "file": "M17_finale_dance.mp3", "title": "Pixel Peeker Polka - faster", "cue": "ทุกคนเต้นท่าตลกด้วยกัน 15–20 วินาที แล้วโค้ง (ใช้แทนเพลงฮิต TikTok)", "loop": false, "key": "i"}, {"sc": "ฉากจบ: มิตรภาพต่างภพ", "file": "M18_curtain_call.mp3", "title": "Monkeys Spinning Monkeys", "cue": "แนะนำนักแสดง / น้องๆ เดินออกจากห้อง", "loop": true, "key": "o"}];const m=document.getElementById('m'),A={};let cur=null,ducked=false,active=null;
+const target=()=>+vol.value*(ducked?0.4:1);
+CUES.forEach(c=>{
+ if(c.sc!==cur){cur=c.sc;const h=document.createElement('h2');h.textContent=c.sc;m.appendChild(h);const g=document.createElement('div');g.className='grid';m.appendChild(g)}
+ const b=document.createElement('button');b.className='cue';
+ b.innerHTML=`<span class="k">${c.key.toUpperCase()}</span><span class="t"><b>${c.title}</b>${c.cue}${c.loop?'<span class="loop">วนซ้ำ</span>':''}<small>${c.file}</small></span><span class="bar"></span>`;
+ const a=new Audio(c.file);a.loop=c.loop;A[c.key]={a,b,c,fade:null};
+ a.onended=()=>{b.classList.remove('playing');if(active===c.key){active=null;now.textContent='ยังไม่มีเพลงเล่น'}};
+ a.ontimeupdate=()=>{b.querySelector('.bar').style.width=(a.duration?100*a.currentTime/a.duration:0)+'%'};
+ b.onclick=()=>toggle(c.key);m.lastChild.appendChild(b);
+});
+function ramp(k,to,ms,done){const x=A[k];clearInterval(x.fade);const from=x.a.volume,st=performance.now();
+ x.fade=setInterval(()=>{const t=Math.min(1,(performance.now()-st)/ms);x.a.volume=Math.max(0,Math.min(1,from+(to-from)*t));if(t>=1){clearInterval(x.fade);done&&done()}},40)}
+function fadeOut(k){const x=A[k];ramp(k,0,2000,()=>{x.a.pause();x.b.classList.remove('playing')});if(active===k){active=null;now.textContent='ยังไม่มีเพลงเล่น'}}
+function toggle(k){const x=A[k];
+ if(active===k&&!x.a.paused){fadeOut(k);return}
+ if(active)fadeOut(active);
+ clearInterval(x.fade);x.a.currentTime=0;x.a.volume=0;x.a.play();ramp(k,target(),600);x.b.classList.add('playing');active=k;now.textContent='▶ '+x.c.title}
+function stopAll(){for(const k in A)if(!A[k].a.paused)fadeOut(k)}
+stop.onclick=stopAll;
+function setDuck(v){ducked=v;duck.classList.toggle('on',v);if(active)ramp(active,target(),500)}
+duck.onclick=()=>setDuck(!ducked);
+vol.oninput=()=>{if(active){clearInterval(A[active].fade);A[active].a.volume=target()}};
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();stopAll();return}const k=e.key.toLowerCase();if(k==='d'){setDuck(!ducked);return}if(A[k])toggle(k)});
+</script></body></html>
