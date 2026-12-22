@@ -59,6 +59,25 @@
 | `33_party_horn_finale.mp3` | เป่าแตรปาร์ตี้ตอนทุกคนยืนเรียงหน้ากระดาน | [BBC #07042151](https://sound-effects.bbcrewind.co.uk/search?q=07042151) |
 | `34_cheer_applause.mp3` | เสียงเชียร์ปรบมือหลังโค้งคำนับ | [Mixkit #518](https://mixkit.co/free-sound-effects/) |
 
+## เสียงเดินเข้าออก (ฝีเท้าบนพื้นไม้)
+เรียงจังหวะใหม่จากเสียงก้าวจริงให้ตรงกับแต่ละฉาก
+
+| ไฟล์ | ใช้ตอนไหน | แหล่ง |
+|---|---|---|
+| `44_walk_in_jo_kong.mp3` | โจ้กับน้าก้องเดินเข้าบ้าน | [Freesound (CC0) #331450](https://freesound.org/s/331450/) |
+| `45_run_out_kong.mp3` | น้าก้องวิ่งออก | [Freesound (CC0) #331450](https://freesound.org/s/331450/) |
+| `46_ghosts_walk_out.mp3` | พี่ทองก้อนกับแม่พิมเดินออก (โจ้ไล่ผี) | [Freesound (CC0) #210770](https://freesound.org/s/210770/) |
+| `47_ghosts_walk_in.mp3` | พี่ทองก้อนกับแม่พิมวนกลับเข้ามา | [Freesound (CC0) #210770](https://freesound.org/s/210770/) |
+| `48_walk_in_anong.mp3` | อนงค์เปิดตัว | [Freesound (CC0) #210770](https://freesound.org/s/210770/) |
+| `49_walk_in_pinto.mp3` | น้องปิ่นโตเดินเข้ามา | [Freesound (CC0) #331450](https://freesound.org/s/331450/) |
+| `50_sneak_maepim.mp3` | แม่พิมย่องมาข้างหลังน้องปิ่นโต | [Freesound (CC0) #210770](https://freesound.org/s/210770/) |
+| `51_walk_anong_quick.mp3` | อนงค์เดินออกมาห้าม | [Freesound (CC0) #210770](https://freesound.org/s/210770/) |
+| `52_run_out_pinto.mp3` | น้องปิ่นโตวิ่งออก | [Freesound (CC0) #331450](https://freesound.org/s/331450/) |
+| `53_sneak_in_kong.mp3` | น้าก้องย่องเข้ามา | [Freesound (CC0) #331450](https://freesound.org/s/331450/) |
+| `54_walk_in_jo_quick.mp3` | โจ้เดินออกมาขวางน้าก้อง | [Freesound (CC0) #331450](https://freesound.org/s/331450/) |
+| `55_walk_in_three_ghosts.mp3` | อนงค์ พี่ทองก้อน แม่พิม เดินออกมา | [Freesound (CC0) #210770](https://freesound.org/s/210770/) |
+| `56_walk_in_everyone.mp3` | ทุกคนเดินออกมาในฉากจบ | [Freesound (CC0) #331450](https://freesound.org/s/331450/) + [Freesound (CC0) #210770](https://freesound.org/s/210770/) |
+
 ## แหล่งเสียงและสิทธิ์การใช้งาน
 
 - **BBC Sound Effects** (คลังเสียงของ BBC กว่า 30,000 เสียง ที่ใช้ทำรายการวิทยุและโทรทัศน์) ใช้ภายใต้สัญญาอนุญาต RemArc ซึ่งให้ใช้ฟรีเพื่อการศึกษา การใช้ส่วนตัว และการวิจัย ละครโรงเรียนจึงใช้ได้ แต่ห้ามนำไปใช้เชิงพาณิชย์ เช่น ขายบัตรเพื่อหารายได้ หรืออัปโหลดคลิปเพื่อหาเงิน ควรใส่เครดิตว่า "เสียงประกอบบางส่วน © BBC"
