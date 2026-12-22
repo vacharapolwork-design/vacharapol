@@ -77,6 +77,7 @@
 | `54_walk_in_jo_quick.mp3` | โจ้เดินออกมาขวางน้าก้อง | [Freesound (CC0) #331450](https://freesound.org/s/331450/) |
 | `55_walk_in_three_ghosts.mp3` | อนงค์ พี่ทองก้อน แม่พิม เดินออกมา | [Freesound (CC0) #210770](https://freesound.org/s/210770/) |
 | `56_walk_in_everyone.mp3` | ทุกคนเดินออกมาในฉากจบ | [Freesound (CC0) #331450](https://freesound.org/s/331450/) + [Freesound (CC0) #210770](https://freesound.org/s/210770/) |
+| `57_walk_pinto_5_steps.mp3` | น้องปิ่นโตเดินไปข้างๆ ฉาก 5 ก้าว | [Freesound (CC0) #331450](https://freesound.org/s/331450/) |
 
 ## แหล่งเสียงและสิทธิ์การใช้งาน
 
