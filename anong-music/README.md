@@ -63,6 +63,7 @@
 | `M16_finale_moral.mp3` | คลอใต้ผู้เล่าเรื่องและตอนอนงค์พูดข้อคิด (เปิดเบาๆ) | [Daily Beetle](https://incompetech.com/music/royalty-free/music.html) — Kevin MacLeod (incompetech.com) | CC BY 4.0 |
 | `M17_finale_dance.mp3` | ทุกคนเต้นท่าตลกด้วยกัน 15–20 วินาที แล้วโค้ง (ใช้แทนเพลงฮิต TikTok) | [Pixel Peeker Polka - faster](https://incompetech.com/music/royalty-free/music.html) — Kevin MacLeod (incompetech.com) | CC BY 4.0 |
 | `M18_curtain_call.mp3` | แนะนำนักแสดง / น้องๆ เดินออกจากห้อง | [Monkeys Spinning Monkeys](https://incompetech.com/music/royalty-free/music.html) — Kevin MacLeod (incompetech.com) | CC BY 4.0 |
+| `M19_thai_piphat_narrator.mp3` | คลอใต้ผู้เล่าเรื่อง 'กาลครั้งหนึ่ง...' (แทน M02) | [Piphat in Wat Khung Taphao](https://commons.wikimedia.org/wiki/File:Piphat_in_Wat_Khung_Taphao.ogg) เทวประภาส มากคล้าย, CC BY-SA 3.0 ต้องให้เครดิต |
 
 ## เครดิตที่ต้องแสดง
 

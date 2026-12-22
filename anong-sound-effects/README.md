@@ -78,6 +78,11 @@
 | `55_walk_in_three_ghosts.mp3` | อนงค์ พี่ทองก้อน แม่พิม เดินออกมา | [Freesound (CC0) #210770](https://freesound.org/s/210770/) |
 | `56_walk_in_everyone.mp3` | ทุกคนเดินออกมาในฉากจบ | [Freesound (CC0) #331450](https://freesound.org/s/331450/) + [Freesound (CC0) #210770](https://freesound.org/s/210770/) |
 | `57_walk_pinto_5_steps.mp3` | น้องปิ่นโตเดินไปข้างๆ ฉาก 5 ก้าว | [Freesound (CC0) #331450](https://freesound.org/s/331450/) |
+| `58_thai_joke_tueng_po.mp3` | ตบมุก "ตึ่งโป๊ะ" (ฉาก 2 ร้องไห้จนน้ำตาร่วง / ฉาก 3 ไข่ดาว) | สังเคราะห์ขึ้นเอง |
+| `59_thai_joke_talung_chae.mp3` | ตบมุก "ตะลุ่งตุ้งแช่" (ฟองแชมพูเข้าปาก) | สังเคราะห์ขึ้นเอง |
+| `60_thai_joke_ranat_slide.mp3` | ตบมุกระนาดรูด (ข้าจะกินหัวเจ้า) | สังเคราะห์ขึ้นเอง |
+| `61_thai_dogs_howl.mp3` | หมาหอนตอนผีคลานออกมา | [Freesound #828478 (CC0)](https://freesound.org/s/828478/) |
+| `62_anong_entrance_howl_wind.mp3` | หมาหอน + ลม ก่อนอนงค์เปิดตัว | [Freesound #828478 (CC0)](https://freesound.org/s/828478/) + BBC #07038330 |
 
 ## แหล่งเสียงและสิทธิ์การใช้งาน
 

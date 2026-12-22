@@ -10,3 +10,7 @@
 | R3 | [Freesound #806534](https://freesound.org/s/806534/) marc.om, CC0 |
 | G1 | [Freesound #444445](https://freesound.org/s/444445/) Voices_Of_Marz, CC0 |
 | G2 | [Freesound #340162](https://freesound.org/s/340162/) FlechaBr, CC BY 4.0 ต้องให้เครดิต |
+
+## เพลงชิลสำหรับผู้เล่าเรื่อง (narrator-chill-listen.mp4)
+
+C1 Wallpaper, C2 Easy Lemon, C3 Bossa Antigua, C4 Lobby Time, C5 Backbay Lounge: Kevin MacLeod (incompetech.com), CC BY 4.0 ต้องให้เครดิต
