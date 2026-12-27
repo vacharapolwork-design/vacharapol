@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>โซโล่สเต็ป</title>
+<meta name="claude:search" content="Thai lead guitar practice app. An animated fretboard shows which finger presses which fret while the solo plays aloud, with chord diagrams and block-style tablature underneath. Players step through graded solos from two notes up to sweep picking at slow, medium or full speed, or turn a solo guitar recording into a lesson. Red header, rosewood neck, white page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#21100c);--ink:light-dark(#2a1510,#f7ebe6);--soft:light-dark(#6d534b,#cdb3aa);--line:light-dark(#e6dbd7,#4b2d25);--pane:light-dark(#f6f0ee,#30180f);--red:#c22d21;--wood:#3d2119;--blue:#9adbe8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",Thonburi,sans-serif;overflow-x:clip}
+h1,h2{font-family:Chonburi,"IBM Plex Sans Thai",serif;font-weight:400;line-height:1.3;margin:0}
+h1{font-size:clamp(28px,5vw,44px)}h2{font-size:23px}
+p{margin:0}
+.band{padding-inline:max(16px,calc(50vw - 560px))}
+button{font:inherit;font-weight:500;min-height:46px;border-radius:10px;border:0;padding:6px 16px;cursor:pointer;background:var(--pane);color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+header{background:var(--red);color:#fff;padding-block:18px 0}
+.top{display:flex;gap:12px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.top p{font-size:15px}
+.nav{display:flex;gap:8px;flex:none}
+.nav button{background:#fff;color:var(--red);font-weight:700}
+#neck{display:block;width:100%;height:auto;touch-action:manipulation}
+.neckwrap{background:var(--wood);padding-block:6px}
+#neck .tap{cursor:pointer}
+.str{stroke:#e9dcc7}
+.str.on{animation:wob .09s linear 7}
+@keyframes wob{25%{transform:translateY(-2.5px)}75%{transform:translateY(2.5px)}}
+.ghost circle{fill:none;stroke:#cba99c;stroke-width:1.5}.ghost text{fill:#e6cfc6}
+.next circle{stroke:var(--blue);stroke-width:3;stroke-dasharray:5 4}
+.hit .dot{fill:var(--blue);stroke:#fff;stroke-width:2}.hit .nm{fill:#12323a}
+.hit{animation:press .14s ease-out}
+@keyframes press{from{opacity:.2;translate:0 -14px}}
+
+.bar{background:var(--wood);color:#fff;padding-block:4px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar button{background:#5b382d;color:#fff}
+.bar #play{background:var(--blue);color:#12323a;font-weight:700;font-size:18px;min-width:150px;min-height:54px}
+.seg{display:flex;gap:3px;background:#28130d;border-radius:12px;padding:3px}
+.seg button{background:none;padding-inline:14px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--wood)}
+#bpm{font-size:15px;font-variant-numeric:tabular-nums}
+
+.now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:20px;min-height:190px}
+#note{font-family:Chonburi,serif;font-size:64px;line-height:1.1}
+#say{font-size:19px;font-weight:500}#rel{color:var(--soft)}
+#chord{width:132px;height:auto;display:block}
+#chord text{fill:var(--ink)}
+section{padding-block:26px;border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.head p{color:var(--soft);font-size:15px}
+#tab{display:block;width:100%}
+#tab .bk{fill:var(--red)}#tab .bk.lit{fill:var(--blue)}#tab .fr{fill:#fff;font-weight:700}#tab .fr.lit{fill:#12323a}
+#tab .bg{fill:transparent;cursor:pointer}#tab .bg:hover{fill:var(--pane)}#tab .bg.sel{fill:light-dark(#d9f1f6,#24454c)}
+.done{background:var(--red);color:#fff;font-weight:700}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px}
+.tips ul{margin:8px 0 0;padding-left:20px}
+.opts{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px}
+.opts label{display:flex;gap:8px;align-items:center;min-height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:17px;min-height:48px}
+summary span{font-weight:400;color:var(--soft);font-size:15px;margin-left:8px}
+.ex{display:flex;width:100%;gap:12px;align-items:center;justify-content:space-between;text-align:left;margin-bottom:6px}
+.ex[aria-current=true]{background:var(--red);color:#fff}
+.pips{display:flex;gap:4px;flex:none}
+.pips i{width:12px;height:12px;border-radius:50%;border:2px solid currentColor}.pips i.y{background:currentColor}
+#msg,#smsg{min-height:26px;font-weight:500;margin-top:8px}
+[hidden]{display:none!important}#video iframe{display:block;width:100%;max-width:640px;aspect-ratio:16/9;border:0;margin-top:14px}
+.scan{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:14px}
+.scan label{display:grid;gap:4px;font-size:15px;flex:1 1 130px}.scan label:first-child{flex:2 1 260px}
+.scan input,.scan select{font:16px/1.4 inherit;font-family:inherit;min-height:46px;width:100%;padding:8px 10px;border:1px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink)}
+@media(max-width:600px){.top{display:block}.nav{margin-top:10px}.nav button{flex:1}.bar #play{flex:1 1 100%}.seg{flex:1 1 100%}.seg button{flex:1;padding-inline:6px}#stepb{flex:1}#note{font-size:52px}#say{font-size:17px}#chord{width:108px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="band top">
+    <div><p id="lv"></p><h1 id="title"></h1></div>
+    <div class="nav"><button id="prev">ก่อนหน้า</button><button id="next">ถัดไป</button></div>
+  </div>
+  <div class="neckwrap band"><svg id="neck" role="img" aria-label="คอกีตาร์แสดงตำแหน่งที่กด"></svg></div>
+</header>
+<div class="bar band">
+  <button id="play">เล่นให้ดู</button>
+  <div class="seg" id="spd" role="group" aria-label="ความเร็ว"></div>
+  <button id="stepb">ทีละโน้ต</button>
+  <span id="bpm"></span>
+</div>
+<main class="band">
+  <div class="now">
+    <div><div id="note"></div><p id="say"></p><p id="rel"></p></div>
+    <svg id="chord" viewBox="0 0 132 160" role="img"></svg>
+  </div>
+  <section>
+    <div class="head"><h2>โครงสร้างโน้ต</h2><p id="loop"></p></div>
+    <svg id="tab" role="img" aria-label="แท็บกีตาร์แบบบล็อก"></svg>
+    <div class="opts">
+      <label><input type="checkbox" id="o-gtr" checked>เสียงโซโล่</label>
+      <label><input type="checkbox" id="o-band" checked>เสียงคอร์ด</label>
+      <label><input type="checkbox" id="o-click" checked>เมโทรนอม</label>
+    </div>
+  </section>
+  <section>
+    <button class="done" id="done"></button><p id="msg" role="status"></p>
+    <div class="tips"><div><h2>เล่นยังไง</h2><ul id="how"></ul></div><div><h2>จุดที่มักพลาด</h2><p id="bad" style="margin-top:8px"></p></div></div>
+  </section>
+  <section>
+    <div class="head"><h2>แกะโซโล่จากเพลงของฉัน</h2><p>รุ่นทดลอง</p></div>
+    <p>วางลิงก์ YouTube เปิดช่วงโซโล่ แล้วให้แอปฟังและแปลงเป็นบทฝึก ได้ผลดีเมื่อเป็นกีตาร์เล่นเดี่ยว ถ้ามีกลอง เบส หรือเสียงร้องปนอยู่จะผิดเยอะ เสียงถูกประมวลผลในเครื่องของคุณเท่านั้น</p>
+    <div class="scan">
+      <label>ลิงก์ YouTube<input type="url" id="yt" placeholder="https://youtu.be/…"></label>
+      <label>โซโล่เริ่มวินาทีที่<input type="number" id="ytfrom" min="0" value="0" inputmode="numeric"></label>
+      <label>ฟังนาน<select id="len"><option value="10">10 วินาที</option><option value="20" selected>20 วินาที</option><option value="30">30 วินาที</option></select></label>
+    </div>
+    <div id="video"></div>
+    <div class="scan">
+      <button class="done" id="tabcap">ฟังจากแท็บนี้</button><button id="mic">ฟังผ่านไมค์</button><button id="stoprec" hidden>หยุดฟังแล้วแกะเลย</button>
+    </div>
+    <p style="color:var(--soft);font-size:15px;margin-top:8px">“ฟังจากแท็บนี้” ใช้กับ Chrome หรือ Edge บนคอมพิวเตอร์ เลือกแท็บนี้และเปิดแชร์เสียง ส่วนมือถือให้เปิดเพลงจากอีกเครื่องแล้วใช้ไมค์</p>
+    <details style="margin-top:12px"><summary>มีไฟล์เสียงอยู่แล้ว</summary>
+      <div class="scan" style="margin:0 0 14px">
+        <label>ไฟล์<input type="file" id="file" accept="audio/*,video/*"></label>
+        <label>เริ่มที่วินาที<input type="number" id="from" min="0" value="0" inputmode="numeric"></label>
+        <button class="done" id="scan">แกะโน้ต</button>
+      </div>
+    </details>
+    <p id="smsg" role="status"></p><div id="mine"></div>
+  </section>
+  <section><div class="head"><h2>เส้นทางฝึก</h2><p>จุดสามจุดคือ ช้า กลาง เร็ว ข้ามไปด่านไหนก่อนก็ได้</p></div><div id="path"></div></section>
+</main>
+<script src="curriculum.js"></script>
+<script src="audio.js"></script>
+<script src="transcribe.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
